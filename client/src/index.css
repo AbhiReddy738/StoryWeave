@@ -1,0 +1,344 @@
+/* =====================================================
+   GLOBAL THEME VARIABLES
+   ===================================================== */
+
+.dark-theme,
+.app-container.dark-theme {
+  --bg-color: #0F1115;
+  --card-color: #1B202B;
+  --surface-color: #151922;
+  --text-color: #F3F4F6;
+  --secondary-text: #A7AFBF;
+  --border-color: #2A303C;
+  --accent-color: #7C8CFF;
+  --accent-gradient: linear-gradient(135deg, #7C8CFF, #4FD1C5);
+  --accent-text: #ffffff;
+  --hover-color: #232936;
+  --input-bg: #151922;
+  --input-border: #2A303C;
+  --scroll-thumb: #7C8CFF;
+  --scroll-track: #0F1115;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --header-bg: rgba(15, 17, 21, 0.85);
+  --sidebar-bg: rgba(21, 25, 34, 0.85);
+  --accent-glow-sm: rgba(124, 140, 255, 0.08);
+  --accent-glow-md: rgba(124, 140, 255, 0.15);
+  --accent-glow-lg: rgba(124, 140, 255, 0.25);
+  --accent-glow-xl: rgba(124, 140, 255, 0.45);
+}
+
+.light-theme,
+.app-container.light-theme {
+  --bg-color: #f8fafc;
+  --card-color: #ffffff;
+  --surface-color: #f1f5f9;
+  --text-color: #111827;
+  --secondary-text: #6b7280;
+  --border-color: #e5e7eb;
+  --accent-color: #6366f1;
+  --accent-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --accent-text: #ffffff;
+  --hover-color: #f1f5f9;
+  --input-bg: #ffffff;
+  --input-border: 1px solid #e5e7eb;
+  --scroll-thumb: #6366f1;
+  --scroll-track: #f8fafc;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+  --card-border: 1px solid #e5e7eb;
+  --section-border: 1px solid #e5e7eb;
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  --card-hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --sidebar-bg: rgba(255, 255, 255, 0.75);
+  --header-bg: rgba(248, 250, 252, 0.75);
+  --accent-glow-sm: rgba(99, 102, 241, 0.08);
+  --accent-glow-md: rgba(99, 102, 241, 0.15);
+  --accent-glow-lg: rgba(99, 102, 241, 0.25);
+  --accent-glow-xl: rgba(99, 102, 241, 0.45);
+}
+
+/* =====================================================
+   BASE RESET & RESPONSIVE CONSTANTS
+   ===================================================== */
+
+:root {
+  --sidebar-width: 170px;
+  --header-height: 60px;
+  --touch-target: 40px;
+
+  /* Typography Fluid Clamps */
+  --fs-title-large: clamp(1.6rem, 4vw + 1rem, 2.4rem);
+  --fs-title-medium: clamp(1.25rem, 3vw + 0.8rem, 1.75rem);
+  --fs-title-small: clamp(1rem, 2vw + 0.6rem, 1.25rem);
+  --fs-body: clamp(0.875rem, 1vw + 0.6rem, 1rem);
+  --fs-meta: clamp(0.75rem, 0.5vw + 0.6rem, 0.85rem);
+}
+
+.app-container {
+  --sidebar-width: 170px;
+}
+
+.app-container.sidebar-collapsed {
+  --sidebar-width: 60px;
+}
+
+@media (max-width: 1024px) {
+  .app-container {
+    --sidebar-width: 90px;
+  }
+  .app-container.sidebar-collapsed {
+    --sidebar-width: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 54px;
+  }
+  .app-container,
+  .app-container.sidebar-collapsed {
+    --sidebar-width: 0px !important;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+#root {
+  height: 100%;
+}
+
+/* Global constraints */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.content-card {
+  max-width: 100%;
+}
+
+/* =====================================================
+   APP CONTAINER
+   ===================================================== */
+
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   SMOOTH THEME TRANSITIONS
+   ===================================================== */
+
+*,
+*::before,
+*::after {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Exclude transforms from transition override */
+button,
+a,
+img {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+/* =====================================================
+   GLOBAL STORIES / SONGS TOGGLE PILL
+   ===================================================== */
+
+.global-toggle-pill {
+  display: inline-flex;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  padding: 4px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+  width: fit-content;
+}
+
+.toggle-tab-btn {
+  padding: 8px 24px;
+  border: none;
+  background: transparent;
+  color: var(--secondary-text);
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease, transform 0.2s ease;
+}
+
+.toggle-tab-btn:hover {
+  color: var(--text-color);
+}
+
+.toggle-tab-btn.active {
+  background: var(--accent-gradient);
+  color: var(--accent-text);
+  box-shadow: 0 4px 14px var(--accent-glow-lg);
+}
+
+/* =====================================================
+   GLOBAL LOADING SKELETON
+   ===================================================== */
+
+.loading-skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: #1a1a1a; /* fallback background color for dark theme */
+}
+
+.light-theme .loading-skeleton {
+  background-color: #e5e5e5; /* fallback background color for light theme */
+}
+
+.loading-skeleton::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  animation: skeleton-loading-shimmer 1.5s infinite;
+}
+
+.light-theme .loading-skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+}
+
+@keyframes skeleton-loading-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* =====================================================
+   MOBILE LAYOUT OVERRIDES (AUDIT CORRECTIONS)
+   ===================================================== */
+@media (max-width: 768px) {
+  .main-container,
+  .trending-container,
+  .categories-container,
+  .saved-container,
+  .account-container,
+  .author-profile-page,
+  .post-container,
+  .card-page,
+  .song-page,
+  .story-page-loading,
+  .story-page-error,
+  .song-page-loading,
+  .song-page-error {
+    padding-top: calc(var(--header-height) + 16px) !important;
+  }
+}
+
+/* =====================================================
+   STANDARDIZED RESPONSIVE CONTENT GRID
+   ===================================================== */
+
+.content-grid {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  transition: all 0.3s ease;
+}
+
+/* Tablet (768px – 1199px) */
+@media (min-width: 768px) {
+  .content-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-container.sidebar-collapsed .content-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Laptop (1200px – 1399px) */
+@media (min-width: 1200px) {
+  .content-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  /* Sidebar Closed (when .sidebar-collapsed is active) */
+  .app-container.sidebar-collapsed .content-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Large Desktop (1400px+) */
+@media (min-width: 1400px) {
+  /* Sidebar Open (Default) */
+  .content-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  /* Sidebar Closed (when .sidebar-collapsed is active) */
+  .app-container.sidebar-collapsed .content-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+

@@ -1,0 +1,423 @@
+/* =====================================================
+   HEADER REDESIGN — Glassmorphism & SaaS Premium UI
+   ===================================================== */
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: var(--header-height);
+  background: var(--header-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 4px 30px var(--shadow-color);
+}
+
+/* =====================================================
+   LOGO
+   ===================================================== */
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 32px;
+  width: auto;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 16px var(--accent-glow-lg);
+}
+
+/* =====================================================
+   SEARCH BOX WITH VECTOR ICON
+   ===================================================== */
+
+.search-box {
+  position: relative;
+  flex: 1;
+  max-width: 440px;
+  margin: 0 20px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-text);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.search-box input {
+  width: 100%;
+  height: 36px;
+  padding: 0 14px 0 40px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-color);
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.search-box input::placeholder {
+  color: var(--secondary-text);
+  opacity: 0.8;
+}
+
+.search-box input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-glow-md);
+  background: var(--card-color);
+}
+
+.search-box input:focus + .search-icon {
+  color: var(--accent-color);
+}
+
+/* =====================================================
+   HEADER ACTIONS & BUTTONS
+   ===================================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-color);
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--hover-color);
+  border-color: var(--accent-color);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+/* Login/Register/Account Button styles */
+.login-register,
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.log-reg {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1.5px solid var(--accent-color);
+  color: var(--accent-color);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.log-reg:hover {
+  background: var(--accent-color);
+  color: var(--accent-text);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--accent-glow-sm);
+}
+
+.register-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent-gradient);
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--accent-glow-md);
+  filter: brightness(1.1);
+}
+
+.account-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.account-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(59, 130, 246, 0.3);
+  filter: brightness(1.1);
+}
+
+.logout-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1.5px solid #ff4d4d;
+  color: #ff4d4d;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logout-btn:hover {
+  background: #ff4d4d;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(255, 77, 77, 0.2);
+}
+
+/* =====================================================
+   RESPONSIVE LAYOUT HAMBURGER & SEARCH
+   ===================================================== */
+
+.hamburger-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 20px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background 0.2s ease, transform 0.2s ease;
+  min-height: 44px;
+}
+
+.hamburger-btn span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hamburger-btn:hover {
+  background: var(--hover-color);
+}
+
+.hamburger-btn:active {
+  transform: scale(0.95);
+}
+
+.mobile-search-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 20px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  transition: background 0.2s ease, transform 0.2s ease;
+  min-height: 44px;
+}
+
+.mobile-search-btn span {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mobile-search-btn:hover {
+  background: var(--hover-color);
+}
+
+.mobile-search-btn:active {
+  transform: scale(0.95);
+}
+
+/* =====================================================
+   RESPONSIVE ADAPTATIONS
+   ===================================================== */
+
+@media (max-width: 1024px) {
+  .header-container {
+    padding: 0 16px;
+    height: var(--header-height);
+  }
+
+  .hamburger-btn {
+    display: flex;
+    order: 1;
+  }
+
+  .logo {
+    order: 2;
+    margin: 0 auto;
+  }
+
+  .logo img {
+    height: 34px;
+  }
+
+  .mobile-search-btn {
+    display: flex;
+    order: 3;
+  }
+
+  .search-box {
+    display: none !important;
+  }
+
+  .header-actions {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .hamburger-btn span,
+  .mobile-search-btn span {
+    display: none;
+  }
+}
+
+/* =====================================================
+   FULL SCREEN SEARCH OVERLAY
+   ===================================================== */
+
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 24px;
+}
+
+.light-theme .search-overlay {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.search-overlay-content {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+}
+
+.search-overlay-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary-text);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.search-overlay-content input {
+  width: 100%;
+  height: 54px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 27px;
+  padding: 0 60px 0 54px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-color);
+  outline: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.search-overlay-content input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px var(--accent-glow-md);
+}
+
+.search-overlay-close {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  z-index: 10;
+}
+
+.search-overlay-close:hover {
+  background: var(--hover-color);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

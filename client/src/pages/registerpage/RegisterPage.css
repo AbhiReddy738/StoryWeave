@@ -1,0 +1,266 @@
+/* RegisterPage.css */
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 20px;
+  background: var(--bg-color);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glowing background ambient orbs */
+.container::before,
+.container::after {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow-md) 0%, rgba(99, 102, 241, 0) 70%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 1;
+  animation: floatOrb 12s infinite alternate ease-in-out;
+}
+
+.container::before {
+  top: 10%;
+  left: 15%;
+}
+
+.container::after {
+  bottom: 10%;
+  right: 15%;
+  animation-delay: -6s;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -30px) scale(1.1); }
+  100% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+.sign-up-box {
+  background: var(--card-color);
+  border: 1px solid var(--border-color);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px var(--shadow-color);
+  width: 100%;
+  max-width: 420px;
+  border-top: 4px solid var(--accent-color);
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.sign-up-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-color);
+  box-shadow: 0 16px 48px var(--shadow-color), 0 0 24px var(--accent-glow-sm);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--secondary-text);
+  margin-bottom: 32px;
+}
+
+.name,
+.email,
+.password {
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+input {
+  width: 100%;
+  padding: 13px 18px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--text-color);
+  background: var(--input-bg);
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+input:hover {
+  border-color: var(--accent-color);
+}
+
+input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px var(--accent-glow-md);
+  background: var(--card-color);
+}
+
+input::placeholder {
+  color: var(--secondary-text);
+  opacity: 0.6;
+}
+
+/* Password Eye */
+.password-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input input {
+  padding-right: 50px;
+}
+
+.eye-icon {
+  position: absolute;
+  right: 16px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 18px;
+  color: var(--secondary-text);
+  transition: color 0.2s ease;
+}
+
+.eye-icon:hover {
+  color: var(--text-color);
+}
+
+/* Error Message */
+.error-message {
+  color: #ff5252;
+  font-size: 13px;
+  margin-top: 6px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Shake Animation */
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+input.error {
+  border-color: #ff5252;
+  animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* Button */
+.sign-up button {
+  width: 100%;
+  padding: 14px;
+  background: var(--accent-gradient);
+  color: var(--accent-text);
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.sign-up button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--accent-glow-md);
+  filter: brightness(1.1);
+}
+
+.sign-up button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.sign-up button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Login Link */
+.login-link {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13.5px;
+  color: var(--secondary-text);
+}
+
+.login-link a {
+  color: var(--accent-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .sign-up-box {
+    padding: 30px 24px;
+    border-radius: 16px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  input {
+    padding: 11px 15px;
+    font-size: 13px;
+  }
+
+  .password-input input {
+    padding-right: 45px;
+  }
+
+  .sign-up button {
+    padding: 12px;
+    font-size: 14px;
+  }
+}

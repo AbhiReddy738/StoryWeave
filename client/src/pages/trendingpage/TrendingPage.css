@@ -1,0 +1,113 @@
+/* =====================================================
+   PAGE
+   ===================================================== */
+
+.trending-page {
+  height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg-color);
+}
+
+/* =====================================================
+   CONTAINER
+   ===================================================== */
+
+.trending-container {
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 90px 25px 25px;
+  background: var(--bg-color);
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  scrollbar-width: none;
+}
+
+.trending-container::-webkit-scrollbar { display: none; }
+
+/* =====================================================
+   HEADING
+   ===================================================== */
+
+.trending-title {
+  text-align: center;
+  color: var(--text-color);
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* =====================================================
+   TAB BOX
+   ===================================================== */
+
+.tab-box {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.tab-btn {
+  width: 140px;
+  height: 50px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--card-color);
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  background: var(--hover-color);
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.active-tab {
+  background: var(--accent-gradient) !important;
+  color: var(--accent-text) !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px var(--accent-glow-md);
+}
+
+/* CARDS GRID delegated to global .content-grid */
+
+/* =====================================================
+   EMPTY STATE
+   ===================================================== */
+
+.empty-box {
+  text-align: center;
+  color: var(--secondary-text);
+  margin-top: 60px;
+  font-size: 22px;
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+
+@media (max-width: 768px) {
+  .trending-container {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 90px 16px 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .trending-container {
+    padding: 130px 12px 25px;
+  }
+  .tab-btn { width: 110px; height: 44px; font-size: 14px; }
+}
