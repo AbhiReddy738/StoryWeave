@@ -15,7 +15,8 @@ import {
   Moon,
   Menu,
   Bot,
-  Info
+  Info,
+  X
 } from 'lucide-react';
 import './SideBar.css';
 
@@ -59,6 +60,18 @@ const Sidebar = ({ collapsed, setCollapsed, sidebarOpen, setSidebarOpen }) => {
       <aside
         className={`side-bar ${collapsed ? 'collapsed' : ''} ${sidebarOpen ? 'mobile-open' : ''}`}
       >
+        {/* Mobile-only header inside drawer */}
+        <div className="sidebar-mobile-header">
+          <span className="sidebar-mobile-title">Menu</span>
+          <button
+            className="sidebar-mobile-close"
+            onClick={() => setSidebarOpen && setSidebarOpen(false)}
+            aria-label="Close sidebar"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
         <button
           className="menu-btn"
           onClick={() => setCollapsed(!collapsed)}
