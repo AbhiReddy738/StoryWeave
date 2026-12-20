@@ -17,15 +17,10 @@
 .account-container {
   margin-left: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
-  padding: 90px 28px 60px;
+  padding: calc(var(--header-height) + 24px) 28px 60px;
   transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   overflow-x: hidden;
   box-sizing: border-box;
-}
-
-.account-expanded {
-  margin-left: var(--sidebar-collapsed-width);
-  width: calc(100% - var(--sidebar-collapsed-width));
 }
 
 /* =====================================================
@@ -262,7 +257,9 @@
 /* Follow Stats Counter */
 .account-follow-stats {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .account-stat-box {
@@ -427,7 +424,7 @@
 
 .continue-reading-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -617,7 +614,7 @@
 
 .contributions-history-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -797,6 +794,8 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
+  padding: 16px;
   background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(8px);
   display: flex;
@@ -811,9 +810,10 @@
   border: 1px solid var(--border-color);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   border-radius: 24px;
-  width: 90%;
+  width: 100%;
   max-width: 520px;
-  max-height: 80vh;
+  max-height: 88vh;
+  max-height: 88dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;

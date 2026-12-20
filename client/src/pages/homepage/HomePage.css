@@ -3,6 +3,7 @@
    ===================================================== */
 
 .page-container {
+  position: relative;
   display: block;
   width: 100%;
   min-height: 100vh;
@@ -14,6 +15,8 @@
    ===================================================== */
 
 .main-container {
+  position: relative;
+  z-index: 1;
   flex: 1;
   margin-left: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
@@ -24,6 +27,16 @@
   gap: 24px;
   background: var(--bg-color);
   transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Let the single ambient Three.js canvas show gently behind the card grid */
+.page-with-backdrop .main-container {
+  background: transparent;
+}
+
+.page-with-backdrop .content-grid {
+  overflow: visible;
+  padding: 6px 2px 16px;
 }
 
 @media (max-width: 768px) {
@@ -42,25 +55,30 @@
   grid-column: 1 / -1;
   display: flex;
   justify-content: center;
-  gap: 18px;
+  gap: 12px;
   margin-bottom: 5px;
+  width: 100%;
 }
 
 .tab-btn {
-  width: 140px;
-  height: 48px;
+  flex: 1 1 0;
+  max-width: 150px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 14px;
   border: none;
   border-radius: 12px;
   background: var(--card-color);
   color: var(--text-color);
-  font-size: 15px;
+  font-size: clamp(13px, 2.8vw, 15px);
   font-weight: 600;
   cursor: pointer;
   border: 1px solid var(--border-color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .tab-btn:hover {
@@ -118,11 +136,12 @@
 .feed-toggle-wrapper {
   grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 15px;
+  gap: 10px;
+  margin-bottom: 10px;
   border-bottom: 1px solid var(--border-color);
-  padding-bottom: 16px;
+  padding-bottom: 14px;
 }
 
 .feed-toggle-btn {
@@ -157,5 +176,12 @@
   .main-container {
     margin-left: 0 !important;
     width: 100% !important;
+  }
+  .home-tabs {
+    gap: 8px;
+  }
+  .tab-btn {
+    padding: 0 10px;
+    height: 44px;
   }
 }

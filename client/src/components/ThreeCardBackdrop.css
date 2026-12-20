@@ -1,0 +1,50 @@
+/* Ambient single-canvas WebGL backdrop sitting behind card grids */
+.three-card-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.4s ease;
+}
+
+.three-card-backdrop canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Soft ambient CSS wash layered under (and used as fallback for) WebGL */
+.three-card-backdrop--fallback {
+  background:
+    radial-gradient(60% 50% at 18% 22%, rgba(99, 102, 241, 0.14), transparent 70%),
+    radial-gradient(50% 45% at 82% 74%, rgba(79, 209, 197, 0.10), transparent 70%),
+    radial-gradient(45% 40% at 62% 18%, rgba(167, 139, 250, 0.08), transparent 70%);
+}
+
+.light-theme .three-card-backdrop--fallback {
+  background:
+    radial-gradient(60% 50% at 18% 22%, rgba(99, 102, 241, 0.08), transparent 70%),
+    radial-gradient(50% 45% at 82% 74%, rgba(148, 163, 184, 0.12), transparent 70%),
+    radial-gradient(45% 40% at 62% 18%, rgba(196, 181, 253, 0.10), transparent 70%);
+}
+
+/* Subtle vignette so the top header & card text remain crisp and legible */
+.three-card-backdrop__vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    transparent 35%,
+    rgba(15, 17, 21, 0.45) 100%
+  );
+}
+
+.light-theme .three-card-backdrop__vignette {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    transparent 40%,
+    rgba(248, 250, 252, 0.55) 100%
+  );
+}

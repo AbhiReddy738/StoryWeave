@@ -1,0 +1,103 @@
+/* Clean, calm 3D hero centerpiece container */
+.about-hero-scene {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  min-height: 260px;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: #14171f;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.light-theme .about-hero-scene {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.about-hero-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+}
+
+/* ── Minimal CSS fallback when WebGL is unavailable ── */
+.about-hero-fallback {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fallback-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(226, 232, 240, 0.28);
+}
+
+.light-theme .fallback-ring {
+  border-color: rgba(71, 85, 105, 0.24);
+}
+
+.fallback-ring--outer {
+  width: 184px;
+  height: 184px;
+  transform: rotateX(62deg) rotateY(16deg);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+.light-theme .fallback-ring--outer {
+  border-color: rgba(14, 165, 233, 0.45);
+}
+
+.fallback-ring--mid {
+  width: 146px;
+  height: 146px;
+  transform: rotateX(48deg) rotateY(-28deg);
+}
+
+.fallback-ring--inner {
+  width: 102px;
+  height: 102px;
+  transform: rotateX(-52deg) rotateY(22deg);
+}
+
+.fallback-core {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e2e8f0, #64748b);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+}
+
+@keyframes heroRingSpinCalm {
+  from { transform: rotateX(62deg) rotateZ(0deg); }
+  to { transform: rotateX(62deg) rotateZ(360deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fallback-ring--outer {
+    animation: heroRingSpinCalm 26s linear infinite;
+  }
+}
+
+@media (max-width: 960px) {
+  .about-hero-scene {
+    height: 270px;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-hero-scene {
+    height: 220px;
+    min-height: 200px;
+    border-radius: 16px;
+  }
+}

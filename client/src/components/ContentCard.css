@@ -1,37 +1,131 @@
 /* =====================================================
    STANDARDIZED CONTENT CARD SYSTEM
+   "Floating Illuminated Glass & Dynamic Sheen"
    ===================================================== */
 
+/* Perspective stage isolates 3D tilt per card without extra WebGL canvases */
+.content-card-stage {
+  perspective: 1000px;
+  width: 100%;
+  display: flex;
+  min-width: 0;
+}
+
 .content-card {
+  /* Spring-damped CSS variables updated directly via rAF (zero re-renders) */
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift-z: 0px;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  --glare-opacity: 0;
+
   position: relative;
-  background: var(--card-color);
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
+  background: rgba(27, 32, 43, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(124, 140, 255, 0.16);
+  border-radius: 16px;
   padding: 14px;
   display: flex;
   flex-direction: column;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-sizing: border-box;
   width: 100%;
   min-height: 370px;
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(var(--lift-z));
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  /* Exclude transform from transition so CSS never fights the rAF spring loop */
+  transition:
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    background-color 0.3s ease;
 }
 
-.content-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent-color);
-  box-shadow: 0 10px 24px var(--shadow-color);
+.content-card.is-tilting {
+  will-change: transform;
 }
 
-/* Cover Section */
+.light-theme .content-card {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 6px 20px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+/* Soft illuminated halo & border accent on fine-pointer hover */
+@media (hover: hover) and (pointer: fine) {
+  .content-card:hover {
+    border-color: rgba(124, 140, 255, 0.52);
+    box-shadow:
+      0 20px 38px rgba(0, 0, 0, 0.42),
+      0 0 24px rgba(124, 140, 255, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .light-theme .content-card:hover {
+    border-color: rgba(99, 102, 241, 0.42);
+    box-shadow:
+      0 18px 34px rgba(79, 70, 229, 0.12),
+      0 4px 12px rgba(15, 23, 42, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+}
+
+/* ── Holographic Frosted-Glass Surface Sheen ── */
+.card-glass-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--glare-opacity);
+  background:
+    radial-gradient(
+      420px circle at var(--glare-x) var(--glare-y),
+      rgba(165, 180, 252, 0.15),
+      rgba(79, 209, 197, 0.07) 32%,
+      transparent 65%
+    );
+  transition: opacity 0.25s ease;
+}
+
+.light-theme .card-glass-sheen {
+  background:
+    radial-gradient(
+      420px circle at var(--glare-x) var(--glare-y),
+      rgba(255, 255, 255, 0.65),
+      rgba(129, 140, 248, 0.09) 34%,
+      transparent 65%
+    );
+}
+
+/* ── Cover Section ── */
 .content-card .card-cover {
   position: relative;
   width: 100%;
-  height: 180px;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 150px;
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 12px;
-  box-shadow: 0 4px 14px var(--shadow-color);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   background: var(--surface-color);
+  z-index: 2;
+}
+
+.light-theme .content-card .card-cover {
+  box-shadow:
+    0 6px 16px rgba(15, 23, 42, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
 .content-card .card-cover img {
@@ -41,32 +135,64 @@
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.content-card:hover .card-cover img {
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .content-card:hover .card-cover img {
+    transform: scale(1.06);
+  }
 }
 
 .content-card .card-cover-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.4) 100%);
+  background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.42) 100%);
   pointer-events: none;
+}
+
+/* Collectible-cover specular light-glare overlay */
+.card-cover-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--glare-opacity);
+  background:
+    radial-gradient(
+      280px circle at var(--glare-x) var(--glare-y),
+      rgba(255, 255, 255, 0.28),
+      rgba(124, 140, 255, 0.10) 35%,
+      transparent 68%
+    );
+  mix-blend-mode: screen;
+  transition: opacity 0.2s ease;
+}
+
+.light-theme .card-cover-sheen {
+  background:
+    radial-gradient(
+      280px circle at var(--glare-x) var(--glare-y),
+      rgba(255, 255, 255, 0.48),
+      rgba(99, 102, 241, 0.08) 38%,
+      transparent 70%
+    );
+  mix-blend-mode: soft-light;
 }
 
 .content-card .genre-badge {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(10, 12, 20, 0.64);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: var(--accent-color);
   padding: 4px 10px;
   border-radius: 20px;
   font-size: 10px;
   font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   transition: all 0.3s ease;
-  z-index: 2;
+  z-index: 4;
 }
 
 .content-card .genre-badge:hover {
@@ -75,11 +201,14 @@
   border-color: var(--accent-color);
 }
 
-/* Card Body Section */
+/* ── Card Body Section ── */
 .content-card .card-body {
+  position: relative;
   display: flex;
   flex-direction: column;
   flex: 1;
+  min-width: 0;
+  z-index: 4;
 }
 
 .content-card.has-action .card-body {
@@ -108,7 +237,7 @@
   color: var(--accent-color);
 }
 
-/* Metrics Section */
+/* ── Metrics Section ── */
 .content-card .card-middle-metrics {
   display: flex;
   flex-wrap: wrap;
@@ -134,7 +263,7 @@
   color: var(--secondary-text);
 }
 
-/* Summary / Lyrics Section */
+/* ── Summary / Lyrics Section ── */
 .content-card .card-summary-box {
   flex: 1;
   display: flex;
@@ -160,12 +289,12 @@
   text-overflow: ellipsis;
 }
 
-/* Card Action Button Section */
+/* ── Card Action Button Section ── */
 .content-card .card-action-wrapper {
   position: absolute;
   right: 16px;
   bottom: 16px;
-  z-index: 5;
+  z-index: 6;
 }
 
 /* Make sure buttons styled from parent page behave nicely */
@@ -194,4 +323,21 @@
 
 .card-action-btn:active {
   transform: translateY(0);
+}
+
+/* ── Respect Reduced Motion & Touch Devices ── */
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .content-card {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .card-glass-sheen,
+  .card-cover-sheen {
+    display: none;
+  }
+
+  .content-card:hover .card-cover img {
+    transform: none;
+  }
 }

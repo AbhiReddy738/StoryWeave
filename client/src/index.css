@@ -83,7 +83,7 @@
 
 @media (max-width: 1024px) {
   .app-container {
-    --sidebar-width: 90px;
+    --sidebar-width: 84px;
   }
   .app-container.sidebar-collapsed {
     --sidebar-width: 60px;
@@ -339,6 +339,17 @@ img {
   /* Sidebar Closed (when .sidebar-collapsed is active) */
   .app-container.sidebar-collapsed .content-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Ultrawide Desktop (1700px+) */
+@media (min-width: 1700px) {
+  .content-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .app-container.sidebar-collapsed .content-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

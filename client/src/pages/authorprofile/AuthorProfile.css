@@ -76,6 +76,8 @@
 
 .author-details {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -430,6 +432,7 @@
 .edit-modal-overlay {
   position: fixed;
   inset: 0;
+  padding: 16px;
   background: rgba(0,0,0,0.6);
   backdrop-filter: blur(4px);
   z-index: 1000;
@@ -439,12 +442,15 @@
 }
 
 .edit-modal-content {
-  width: 90%;
+  width: 100%;
   max-width: 600px;
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
   background: var(--card-color);
   border: 1px solid var(--border-color);
   border-radius: 20px;
-  padding: 30px;
+  padding: 28px;
   box-shadow: 0 12px 48px rgba(0,0,0,0.4);
   display: flex;
   flex-direction: column;
@@ -663,7 +669,9 @@
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
-  max-height: 80vh;
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow: hidden;
   animation: modalSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -708,8 +716,9 @@
 
 .modal-user-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
@@ -804,8 +813,8 @@
 /* ── CREATOR STATS DASHBOARD BAR ── */
 .creator-stats-dashboard {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 16px;
   margin-bottom: 32px;
 }
 

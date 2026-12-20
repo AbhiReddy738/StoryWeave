@@ -4,6 +4,7 @@
 
 .meme-page {
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-color);
   color: var(--text-color);
   overflow-x: hidden;
@@ -13,22 +14,18 @@
   margin-left: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
   min-height: 100vh;
-  padding: 85px 36px 60px;
+  min-height: 100dvh;
+  padding: calc(var(--header-height) + 20px) 32px 60px;
   box-sizing: border-box;
   transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.meme-expanded {
-  margin-left: var(--sidebar-collapsed-width);
-  width: calc(100% - var(--sidebar-collapsed-width));
 }
 
 @media (max-width: 768px) {
   .meme-container,
   .meme-expanded {
-    margin-left: 0;
-    width: 100%;
-    padding: 75px 16px 50px;
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: calc(var(--header-height) + 16px) 16px 50px;
   }
 }
 
@@ -207,7 +204,8 @@
 .meme-action-buttons {
   display: flex;
   align-items: center;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .meme-action-btn {
@@ -262,7 +260,8 @@
    ===================================================== */
 .meme-tabs-container {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
   border-bottom: 2px solid var(--border-color);
   padding-bottom: 8px;
 }
@@ -396,8 +395,10 @@
 
 .meme-item-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
 }
 
 .meme-item-user {

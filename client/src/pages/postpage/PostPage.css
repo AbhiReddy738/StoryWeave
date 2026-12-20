@@ -3,7 +3,8 @@
    ===================================================== */
 
 .post-page {
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg-color);
   overflow-x: hidden;
 }
@@ -11,10 +12,10 @@
 .post-container {
   margin-left: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
-  height: 100vh;
-  overflow-y: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: hidden;
-  padding: 80px 32px 60px;
+  padding: calc(var(--header-height) + 20px) 32px 60px;
   background: var(--bg-color);
   transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   scrollbar-width: none;
@@ -703,11 +704,19 @@
   .word-count-bar { gap: 12px; }
 }
 
+@media (hover: none) {
+  .block-remove-btn,
+  .block-add-bar {
+    opacity: 0.9;
+  }
+}
+
 @media (max-width: 600px) {
-  .post-container { padding: 130px 12px 36px; }
-  .btn-outline, .btn-publish { padding: 9px 14px; font-size: 13px; }
-  .writing-toolbar { gap: 2px; padding: 8px 10px; }
-  .tool-btn { padding: 5px 8px; font-size: 13px; }
+  .post-container { padding: calc(var(--header-height) + 16px) 12px 48px; }
+  .post-topbar-actions { justify-content: flex-start; }
+  .btn-outline, .btn-publish { padding: 9px 14px; font-size: 13px; min-height: 40px; }
+  .writing-toolbar { gap: 4px; padding: 8px 10px; }
+  .tool-btn { padding: 6px 9px; font-size: 13px; min-height: 36px; }
   .title-input { font-size: 22px; }
   .text-block { font-size: 15px; }
 }
@@ -834,6 +843,8 @@
 
 .meme-preview-controls {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 

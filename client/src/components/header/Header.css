@@ -286,15 +286,54 @@
    RESPONSIVE ADAPTATIONS
    ===================================================== */
 
-@media (max-width: 1024px) {
+/* Compact desktop header between 769px and 1024px so controls stay accessible alongside the rail */
+@media (min-width: 769px) and (max-width: 1024px) {
   .header-container {
-    padding: 0 16px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .logo img {
+    height: 28px;
+  }
+
+  .search-box {
+    margin: 0 8px;
+    min-width: 140px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .theme-toggle-btn {
+    padding: 7px 10px;
+  }
+
+  .theme-toggle-btn span {
+    display: none;
+  }
+
+  .log-reg,
+  .register-btn,
+  .account-btn,
+  .logout-btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    padding: 0 12px;
     height: var(--header-height);
   }
 
   .hamburger-btn {
     display: flex;
     order: 1;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .logo {
@@ -303,12 +342,14 @@
   }
 
   .logo img {
-    height: 34px;
+    height: 30px;
   }
 
   .mobile-search-btn {
     display: flex;
     order: 3;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .search-box {
@@ -324,6 +365,9 @@
   .hamburger-btn span,
   .mobile-search-btn span {
     display: none;
+  }
+  .header-container {
+    padding: 0 8px;
   }
 }
 
@@ -365,8 +409,8 @@
   box-shadow: 0 16px 40px var(--shadow-color);
   display: flex;
   flex-direction: column;
-  max-height: 85vh;
-  max-height: 85dvh;
+  max-height: 92vh;
+  max-height: 92dvh;
   animation: slideFromTop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

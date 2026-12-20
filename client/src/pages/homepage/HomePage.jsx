@@ -7,6 +7,7 @@ import SkeletonCard from '../../components/SkeletonCard';
 import { getCache, setCache } from '../../utils/cache';
 import { Sparkles, Users, BookOpen, Music, Search, Laugh } from 'lucide-react';
 import ContentCard from '../../components/ContentCard';
+import ThreeCardBackdrop from '../../components/ThreeCardBackdrop';
 import './HomePage.css';
 
 const STORY_API = `${API_BASE_URL}/story`;
@@ -145,7 +146,8 @@ const HomePage = ({ collapsed, searchTerm, activeGlobalTab, setActiveGlobalTab }
   );
 
   return (
-    <div className="page-container">
+    <div className="page-container page-with-backdrop">
+      <ThreeCardBackdrop />
       <main className={`main-container ${collapsed ? 'main-expanded' : ''}`}>
 
         {/* ── Feed Selection ── */}

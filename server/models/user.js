@@ -168,10 +168,6 @@ userSchema.virtual("accountName").get(function() {
     return this.username ? `@${this.username}` : "";
 });
 
-userSchema.virtual("avatar").get(function() {
-    return this.profilePhoto || this.profileImage || "";
-});
-
 const User = mongoose.model("user", userSchema);
 
 export default User;

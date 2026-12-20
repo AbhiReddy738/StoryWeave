@@ -6,6 +6,7 @@ import SkeletonCard from '../../components/SkeletonCard';
 import { getCache, setCache } from '../../utils/cache';
 import { BookOpen, Music, Laugh } from 'lucide-react';
 import ContentCard from '../../components/ContentCard';
+import ThreeCardBackdrop from '../../components/ThreeCardBackdrop';
 import './TrendingPage.css';
 
 const TrendingPage = ({ collapsed }) => {
@@ -57,7 +58,8 @@ const TrendingPage = ({ collapsed }) => {
   }, []);
 
   return (
-    <div className="trending-page">
+    <div className="trending-page trending-with-backdrop">
+      <ThreeCardBackdrop />
       <div
         className={`trending-container ${
           collapsed ? 'trending-expanded' : ''

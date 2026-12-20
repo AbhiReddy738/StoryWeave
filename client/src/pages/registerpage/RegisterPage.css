@@ -5,11 +5,13 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
-  padding: 20px;
+  padding: calc(var(--header-height) + 16px) 20px 28px;
   background: var(--bg-color);
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Glowing background ambient orbs */

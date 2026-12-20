@@ -5,11 +5,13 @@
   align-items: center;
   justify-content: center;
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
-  padding: 20px;
+  padding: calc(var(--header-height) + 16px) 20px 28px;
   background: var(--bg-color);
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Glowing background ambient orbs */
@@ -88,7 +90,86 @@
 .subtitle {
   font-size: 14px;
   color: var(--secondary-text);
-  margin-bottom: 28px;
+  margin-bottom: 20px;
+}
+
+/* Demo / Viewer Account Banner */
+.demo-account-banner {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.demo-account-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demo-account-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-color);
+}
+
+.demo-account-hint {
+  font-size: 11px;
+  color: var(--secondary-text);
+}
+
+.demo-account-creds {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-color);
+  word-break: break-all;
+}
+
+.demo-account-creds code {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 12px;
+  color: var(--text-color);
+}
+
+.demo-account-btn {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--accent-color);
+  background: transparent;
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.demo-account-btn:hover:not(:disabled) {
+  background: var(--accent-color);
+  color: var(--accent-text);
+}
+
+.demo-account-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.demo-account-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .email,

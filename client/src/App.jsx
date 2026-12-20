@@ -64,7 +64,7 @@ function AppContent() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const { theme } = useTheme();
-  const { loading } = useAuth();
+  const { loading, user } = useAuth();
 
   // Unified persistent global Stories/Songs view toggle
   const [activeGlobalTab, setActiveGlobalTab] = useState(() => {
@@ -116,12 +116,16 @@ function AppContent() {
         <Route 
           path="/" 
           element={
-            <HomePage 
-              collapsed={collapsed} 
-              searchTerm={searchTerm} 
-              activeGlobalTab={activeGlobalTab} 
-              setActiveGlobalTab={handleTabChange} 
-            />
+            user ? (
+              <HomePage 
+                collapsed={collapsed} 
+                searchTerm={searchTerm} 
+                activeGlobalTab={activeGlobalTab} 
+                setActiveGlobalTab={handleTabChange} 
+              />
+            ) : (
+              <Navigate to="/about" replace />
+            )
           } 
         />
         <Route 

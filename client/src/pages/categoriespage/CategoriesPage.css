@@ -3,10 +3,10 @@
    ===================================================== */
 
 .categories-page {
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   overflow-x: hidden;
-  overflow-y: auto;
   background: var(--bg-color);
   scrollbar-width: none;
 }
@@ -98,8 +98,10 @@
 
 .results-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-bottom: 24px;
 }
 
@@ -177,8 +179,8 @@
 
 @media (max-width: 600px) {
   .categories-container {
-    padding: 130px 12px 30px;
+    padding: calc(var(--header-height) + 16px) 12px 30px;
   }
-  .category-pill-card { padding: 8px 16px; }
-  .category-card-name { font-size: 12px; }
+  .category-pill-card { padding: 9px 16px; min-height: 40px; }
+  .category-card-name { font-size: 13px; }
 }

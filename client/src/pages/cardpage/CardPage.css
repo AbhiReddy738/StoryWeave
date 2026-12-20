@@ -464,13 +464,16 @@
 
 .contribution-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
 .contribution-meta {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   align-items: center;
 }
 
@@ -803,7 +806,17 @@
 
 @media (max-width: 600px) {
   .card-page {
-    padding-top: 130px;
+    padding-top: calc(var(--header-height) + 16px);
+  }
+  .story-content-card,
+  .story-contributions-card,
+  .story-comments-card {
+    padding: 20px 16px;
+  }
+  .story-text-body {
+    font-size: 16px;
+    line-height: 1.85;
+    overflow-wrap: break-word;
   }
   .story-title-text { font-size: 22px; }
   .story-hero-content { padding: 16px; }
@@ -819,6 +832,14 @@
     margin: 0;
     justify-content: center;
     border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 520px) {
+  .story-hero {
+    min-height: 220px;
   }
 }
 
